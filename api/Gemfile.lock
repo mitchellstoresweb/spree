@@ -26,7 +26,7 @@ PATH
       mobility-ransack (~> 1.2)
       monetize (~> 1.9)
       money (~> 6.13)
-      paranoia (~> 2.4)
+      paranoia (>= 2.4, < 4.0)
       railties (>= 6.1, < 8.0)
       ransack (>= 4.1)
       rexml
