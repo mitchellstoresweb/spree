@@ -13,7 +13,6 @@ module Spree
     extend FriendlyId
     friendly_id :permalink, slug_column: :permalink, use: :history
     before_validation :set_permalink, on: :create, if: :name
-    alias_attribute :slug, :permalink
 
     acts_as_nested_set dependent: :destroy
 
@@ -110,6 +109,16 @@ module Spree
       fs << Spree::Core::ProductFilters.price_filter if Spree::Core::ProductFilters.respond_to?(:price_filter)
       fs << Spree::Core::ProductFilters.brand_filter if Spree::Core::ProductFilters.respond_to?(:brand_filter)
       fs
+    end
+
+    # MITCHELLS_OVERRIDE: replaces `alias_attribute :slug, :permalink`, which stops
+    # reaching Mobility's translated permalink methods in Rails 7.2.
+    def slug
+      permalink
+    end
+
+    def slug=(value)
+      self.permalink = value
     end
 
     # Return meta_title if set otherwise generates from taxon name
