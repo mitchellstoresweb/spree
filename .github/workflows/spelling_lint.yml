@@ -6,7 +6,7 @@ on: [pull_request]
 jobs:
   codespell:
     name: Check spelling all files with codespell
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: [3.8]
@@ -25,7 +25,7 @@ jobs:
         run: codespell --ignore-words=codespell.txt || exit 0
   misspell:
     name: Check spelling all files in commit with misspell
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v2
       - name: Install
